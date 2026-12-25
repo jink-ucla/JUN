@@ -1,0 +1,1865 @@
+{
+ "about": "The settings of the evaluation: systems and their outputs, targets, tested comparisons, margin and bootstrap. The comparisons, the margin and the tests were fixed before the final evaluation. Set after it: the fusion weight of JUN, w = 0.5, chosen among five weights on the three benchmarks (article, Section 5.2); the runs of GREEN, RadMatch, GEMA-Score and CheXbert, with their authors' current code or settings; and, in H7, the outputs of GREEN (the count of all errors) and GEMA-Score (the score) (article, Section 4.3). The nine seed pairs with w = 0.25 are w025_*. Scored but not tested: the significant errors of RadMatch and GREEN and the severity-weighted count of CRIMSON.",
+ "aggregates": {
+  "jun_seed_combinations": {
+   "members": [
+    "jun_combo_1701_1701",
+    "jun_combo_1701_1702",
+    "jun_combo_1701_1703",
+    "jun_combo_1702_1701",
+    "jun_combo_1702_1702",
+    "jun_combo_1702_1703",
+    "jun_combo_1703_1701",
+    "jun_combo_1703_1702",
+    "jun_combo_1703_1703"
+   ]
+  },
+  "rej_d1_t0": {
+   "members": [
+    "rej_d1_t0_1701",
+    "rej_d1_t0_1702",
+    "rej_d1_t0_1703"
+   ]
+  },
+  "rej_d1_t1": {
+   "members": [
+    "rej_d1_t1_1701",
+    "rej_d1_t1_1702",
+    "rej_d1_t1_1703"
+   ]
+  },
+  "rej_d2_p6": {
+   "members": [
+    "rej_d2_p6_1701",
+    "rej_d2_p6_1702",
+    "rej_d2_p6_1703"
+   ]
+  },
+  "rej_d2_p8": {
+   "members": [
+    "rej_d2_p8_1701",
+    "rej_d2_p8_1702",
+    "rej_d2_p8_1703"
+   ]
+  },
+  "rej_d3_d1": {
+   "members": [
+    "rej_d3_d1_1701",
+    "rej_d3_d1_1702",
+    "rej_d3_d1_1703"
+   ]
+  },
+  "rej_d3_traceonly": {
+   "members": [
+    "rej_d3_traceonly_1701",
+    "rej_d3_traceonly_1702",
+    "rej_d3_traceonly_1703"
+   ]
+  },
+  "rej_d5_w075": {
+   "members": [
+    "rej_d5_w075_1701_1701",
+    "rej_d5_w075_1701_1702",
+    "rej_d5_w075_1701_1703",
+    "rej_d5_w075_1702_1701",
+    "rej_d5_w075_1702_1702",
+    "rej_d5_w075_1702_1703",
+    "rej_d5_w075_1703_1701",
+    "rej_d5_w075_1703_1702",
+    "rej_d5_w075_1703_1703"
+   ]
+  },
+  "w025": {
+   "members": [
+    "w025_1701_1701",
+    "w025_1701_1702",
+    "w025_1701_1703",
+    "w025_1702_1701",
+    "w025_1702_1702",
+    "w025_1702_1703",
+    "w025_1703_1701",
+    "w025_1703_1702",
+    "w025_1703_1703"
+   ]
+  }
+ },
+ "bootstrap": {
+  "B": 10000,
+  "pair_seed": 20261003,
+  "seed": 20261003,
+  "sensitivity_strata": {
+   "expert624": [
+    "section",
+    "annotator"
+   ]
+  },
+  "strata": {}
+ },
+ "estimands": {
+  "primary": "pooled Kendall tau-b of each system's native readout against the registry primary target of each view (rexval200 y_total, radevalx100 y_total, expert624 y_sig); cluster bootstrap over the registry clusters, B 10000, seed 20261003, unstratified (bootstrap.strata empty); paired differences on shared draws; every pair of every view (missing outputs by the missing-output rule); mean over the views paired as k_holm2.pair_mean",
+  "secondary": [
+   "within-reference tau-b",
+   "secondary targets",
+   "significant-error readouts (readout sig) against y_sig",
+   "leave one reader out (k_loo5: within, significant, per reader)",
+   "per-category tau-b",
+   "tau-c, Spearman",
+   "bias, MAE, CCC, Bland-Altman (count scale only)",
+   "common-pair sensitivity",
+   "seed spread (aggregates)",
+   "the options that JUN does not use (aggregates)",
+   "section- and annotator-stratified bootstrap for expert624 (bootstrap.sensitivity_strata)"
+  ],
+  "secondary_sets": "the registry statistic of each secondary view (tau_b, pair_difference, ranking_rules) on the systems of secondary_systems: estimates with 95% CIs, no test, outside the family"
+ },
+ "family": {
+  "alpha": 0.05,
+  "delta_ni": 0.03,
+  "graph": {
+   "builder": "holm_gatekeeper",
+   "child_recycle": 0.5,
+   "child_share": 0.5
+  },
+  "hypotheses": [
+   {
+    "id": "H1",
+    "members": [
+     "q4b_ev"
+    ],
+    "type": "sup"
+   },
+   {
+    "id": "H2",
+    "members": [
+     "q27_enum"
+    ],
+    "type": "ni"
+   },
+   {
+    "id": "H3",
+    "members": [
+     "jun_trace"
+    ],
+    "type": "sup"
+   },
+   {
+    "id": "H4",
+    "members": [
+     "two_list"
+    ],
+    "type": "sup"
+   },
+   {
+    "file": "results/JUN2/LOO5_W05_loo5.json",
+    "id": "H5",
+    "key": "total_pooled",
+    "set": "rexval200",
+    "system": "jun",
+    "type": "loo5"
+   },
+   {
+    "id": "H6",
+    "members": [
+     "g31_enum",
+     "q122_enum",
+     "l70_enum",
+     "ls32_enum"
+    ],
+    "type": "ni"
+   },
+   {
+    "id": "H7",
+    "members": [
+     "crepe",
+     "green_count",
+     "crimson_score",
+     "gema_score"
+    ],
+    "type": "sup"
+   },
+   {
+    "id": "H8",
+    "members": [
+     "bleu",
+     "rougel",
+     "bertscore",
+     "radeval_bertscore",
+     "radgraph",
+     "ratescore",
+     "srrbert",
+     "temporal",
+     "chexbert"
+    ],
+    "type": "sup"
+   }
+  ],
+  "pair_seed": 20261003,
+  "sets": [
+   "rexval200",
+   "radevalx100",
+   "expert624"
+  ]
+ },
+ "headline": "jun",
+ "headline_sig": "jun_sig",
+ "secondary_systems": {
+  "radjudge": [
+   "bertscore",
+   "bleu",
+   "chexbert",
+   "crepe",
+   "crimson_score",
+   "g31_enum",
+   "gema_score",
+   "green_count",
+   "jun",
+   "jun_trace",
+   "l70_enum",
+   "ls32_enum",
+   "q122_enum",
+   "q27_enum",
+   "q4b_ev",
+   "radeval_bertscore",
+   "radgraph",
+   "ratescore",
+   "rougel",
+   "srrbert",
+   "temporal",
+   "two_list",
+   "c2e_count",
+   "c2e_score",
+   "crimson_count",
+   "crimson_wcount",
+   "green_score",
+   "green_sig_all",
+   "medval_count",
+   "medval_risk",
+   "radmatch_count",
+   "radmatch_ser",
+   "g26_direct",
+   "g26_enum",
+   "gptossl_direct",
+   "gptossl_enum",
+   "ls32_direct",
+   "nem120_direct",
+   "nem120_enum",
+   "q27_direct",
+   "q8b_direct",
+   "q8b_enum",
+   "g31_direct",
+   "hua27_direct",
+   "hua27_enum",
+   "mg15_direct",
+   "mg15_enum",
+   "q122_direct",
+   "q32_direct",
+   "q32_enum",
+   "r1d32_direct",
+   "r1d32_enum",
+   "gptossh_direct",
+   "gptossh_enum",
+   "l70_direct",
+   "mg27_direct",
+   "mg27_enum",
+   "q14b_direct",
+   "q14b_enum",
+   "q36_direct",
+   "q36_enum",
+   "jun_list",
+   "jun_p0",
+   "ncand",
+   "nref",
+   "q4b_direct",
+   "q4b_enum",
+   "two_trace",
+   "jun_combo_1701_1701",
+   "jun_combo_1701_1702",
+   "jun_combo_1701_1703",
+   "jun_combo_1702_1701",
+   "jun_combo_1702_1702",
+   "jun_combo_1702_1703",
+   "jun_combo_1703_1701",
+   "jun_combo_1703_1702",
+   "jun_combo_1703_1703",
+   "w025_1701_1701",
+   "w025_1701_1702",
+   "w025_1701_1703",
+   "w025_1702_1701",
+   "w025_1702_1702",
+   "w025_1702_1703",
+   "w025_1703_1701",
+   "w025_1703_1702",
+   "w025_1703_1703",
+   "rej_d5_w075_1701_1701",
+   "rej_d5_w075_1701_1702",
+   "rej_d5_w075_1701_1703",
+   "rej_d5_w075_1702_1701",
+   "rej_d5_w075_1702_1702",
+   "rej_d5_w075_1702_1703",
+   "rej_d5_w075_1703_1701",
+   "rej_d5_w075_1703_1702",
+   "rej_d5_w075_1703_1703",
+   "rej_d1_t0_1701",
+   "rej_d1_t0_1702",
+   "rej_d1_t0_1703",
+   "rej_d1_t1_1701",
+   "rej_d1_t1_1702",
+   "rej_d1_t1_1703",
+   "rej_d2_p6_1701",
+   "rej_d2_p6_1702",
+   "rej_d2_p6_1703",
+   "rej_d2_p8_1701",
+   "rej_d2_p8_1702",
+   "rej_d2_p8_1703",
+   "rej_d3_d1_1701",
+   "rej_d3_d1_1702",
+   "rej_d3_d1_1703",
+   "rej_d3_traceonly_1701",
+   "rej_d3_traceonly_1702",
+   "rej_d3_traceonly_1703"
+  ],
+  "radpref": [
+   "bertscore",
+   "bleu",
+   "chexbert",
+   "crepe",
+   "crimson_score",
+   "g31_enum",
+   "gema_score",
+   "green_count",
+   "jun",
+   "jun_trace",
+   "l70_enum",
+   "ls32_enum",
+   "q122_enum",
+   "q27_enum",
+   "q4b_ev",
+   "radeval_bertscore",
+   "radgraph",
+   "ratescore",
+   "rougel",
+   "srrbert",
+   "temporal",
+   "two_list",
+   "c2e_count",
+   "c2e_score",
+   "crimson_count",
+   "crimson_wcount",
+   "green_score",
+   "green_sig_all",
+   "medval_count",
+   "medval_risk",
+   "radmatch_count",
+   "radmatch_ser",
+   "g26_direct",
+   "g26_enum",
+   "gptossl_direct",
+   "gptossl_enum",
+   "ls32_direct",
+   "nem120_direct",
+   "nem120_enum",
+   "q27_direct",
+   "q8b_direct",
+   "q8b_enum",
+   "g31_direct",
+   "hua27_direct",
+   "hua27_enum",
+   "mg15_direct",
+   "mg15_enum",
+   "q122_direct",
+   "q32_direct",
+   "q32_enum",
+   "r1d32_direct",
+   "r1d32_enum",
+   "gptossh_direct",
+   "gptossh_enum",
+   "l70_direct",
+   "mg27_direct",
+   "mg27_enum",
+   "q14b_direct",
+   "q14b_enum",
+   "q36_direct",
+   "q36_enum",
+   "jun_list",
+   "jun_p0",
+   "ncand",
+   "nref",
+   "q4b_direct",
+   "q4b_enum",
+   "two_trace",
+   "jun_combo_1701_1701",
+   "jun_combo_1701_1702",
+   "jun_combo_1701_1703",
+   "jun_combo_1702_1701",
+   "jun_combo_1702_1702",
+   "jun_combo_1702_1703",
+   "jun_combo_1703_1701",
+   "jun_combo_1703_1702",
+   "jun_combo_1703_1703",
+   "w025_1701_1701",
+   "w025_1701_1702",
+   "w025_1701_1703",
+   "w025_1702_1701",
+   "w025_1702_1702",
+   "w025_1702_1703",
+   "w025_1703_1701",
+   "w025_1703_1702",
+   "w025_1703_1703",
+   "rej_d5_w075_1701_1701",
+   "rej_d5_w075_1701_1702",
+   "rej_d5_w075_1701_1703",
+   "rej_d5_w075_1702_1701",
+   "rej_d5_w075_1702_1702",
+   "rej_d5_w075_1702_1703",
+   "rej_d5_w075_1703_1701",
+   "rej_d5_w075_1703_1702",
+   "rej_d5_w075_1703_1703",
+   "rej_d1_t0_1701",
+   "rej_d1_t0_1702",
+   "rej_d1_t0_1703",
+   "rej_d1_t1_1701",
+   "rej_d1_t1_1702",
+   "rej_d1_t1_1703",
+   "rej_d2_p6_1701",
+   "rej_d2_p6_1702",
+   "rej_d2_p6_1703",
+   "rej_d2_p8_1701",
+   "rej_d2_p8_1702",
+   "rej_d2_p8_1703",
+   "rej_d3_d1_1701",
+   "rej_d3_d1_1702",
+   "rej_d3_d1_1703",
+   "rej_d3_traceonly_1701",
+   "rej_d3_traceonly_1702",
+   "rej_d3_traceonly_1703"
+  ],
+  "rateeval_t1": [
+   "bertscore",
+   "bleu",
+   "chexbert",
+   "crepe",
+   "crimson_score",
+   "g31_enum",
+   "gema_score",
+   "green_count",
+   "jun",
+   "jun_trace",
+   "l70_enum",
+   "ls32_enum",
+   "q122_enum",
+   "q27_enum",
+   "q4b_ev",
+   "radeval_bertscore",
+   "radgraph",
+   "ratescore",
+   "rougel",
+   "srrbert",
+   "temporal",
+   "two_list",
+   "c2e_count",
+   "c2e_score",
+   "crimson_count",
+   "crimson_wcount",
+   "green_score",
+   "green_sig_all",
+   "medval_count",
+   "medval_risk",
+   "radmatch_count",
+   "radmatch_ser",
+   "g26_direct",
+   "g26_enum",
+   "gptossl_direct",
+   "gptossl_enum",
+   "ls32_direct",
+   "nem120_direct",
+   "nem120_enum",
+   "q27_direct",
+   "q8b_direct",
+   "q8b_enum",
+   "g31_direct",
+   "hua27_direct",
+   "hua27_enum",
+   "mg15_direct",
+   "mg15_enum",
+   "q122_direct",
+   "q32_direct",
+   "q32_enum",
+   "r1d32_direct",
+   "r1d32_enum",
+   "gptossh_direct",
+   "gptossh_enum",
+   "l70_direct",
+   "mg27_direct",
+   "mg27_enum",
+   "q14b_direct",
+   "q14b_enum",
+   "q36_direct",
+   "q36_enum",
+   "jun_list",
+   "jun_p0",
+   "ncand",
+   "nref",
+   "q4b_direct",
+   "q4b_enum",
+   "two_trace",
+   "jun_combo_1701_1701",
+   "jun_combo_1701_1702",
+   "jun_combo_1701_1703",
+   "jun_combo_1702_1701",
+   "jun_combo_1702_1702",
+   "jun_combo_1702_1703",
+   "jun_combo_1703_1701",
+   "jun_combo_1703_1702",
+   "jun_combo_1703_1703",
+   "w025_1701_1701",
+   "w025_1701_1702",
+   "w025_1701_1703",
+   "w025_1702_1701",
+   "w025_1702_1702",
+   "w025_1702_1703",
+   "w025_1703_1701",
+   "w025_1703_1702",
+   "w025_1703_1703",
+   "rej_d5_w075_1701_1701",
+   "rej_d5_w075_1701_1702",
+   "rej_d5_w075_1701_1703",
+   "rej_d5_w075_1702_1701",
+   "rej_d5_w075_1702_1702",
+   "rej_d5_w075_1702_1703",
+   "rej_d5_w075_1703_1701",
+   "rej_d5_w075_1703_1702",
+   "rej_d5_w075_1703_1703",
+   "rej_d1_t0_1701",
+   "rej_d1_t0_1702",
+   "rej_d1_t0_1703",
+   "rej_d1_t1_1701",
+   "rej_d1_t1_1702",
+   "rej_d1_t1_1703",
+   "rej_d2_p6_1701",
+   "rej_d2_p6_1702",
+   "rej_d2_p6_1703",
+   "rej_d2_p8_1701",
+   "rej_d2_p8_1702",
+   "rej_d2_p8_1703",
+   "rej_d3_d1_1701",
+   "rej_d3_d1_1702",
+   "rej_d3_d1_1703",
+   "rej_d3_traceonly_1701",
+   "rej_d3_traceonly_1702",
+   "rej_d3_traceonly_1703"
+  ],
+  "rateeval_t2": [
+   "bertscore",
+   "bleu",
+   "chexbert",
+   "crepe",
+   "crimson_score",
+   "g31_enum",
+   "gema_score",
+   "green_count",
+   "jun",
+   "jun_trace",
+   "l70_enum",
+   "ls32_enum",
+   "q122_enum",
+   "q27_enum",
+   "q4b_ev",
+   "radeval_bertscore",
+   "radgraph",
+   "ratescore",
+   "rougel",
+   "srrbert",
+   "temporal",
+   "two_list",
+   "c2e_count",
+   "c2e_score",
+   "crimson_count",
+   "crimson_wcount",
+   "green_score",
+   "green_sig_all",
+   "medval_count",
+   "medval_risk",
+   "radmatch_count",
+   "radmatch_ser",
+   "g26_direct",
+   "g26_enum",
+   "gptossl_direct",
+   "gptossl_enum",
+   "ls32_direct",
+   "nem120_direct",
+   "nem120_enum",
+   "q27_direct",
+   "q8b_direct",
+   "q8b_enum",
+   "g31_direct",
+   "hua27_direct",
+   "hua27_enum",
+   "mg15_direct",
+   "mg15_enum",
+   "q122_direct",
+   "q32_direct",
+   "q32_enum",
+   "r1d32_direct",
+   "r1d32_enum",
+   "gptossh_direct",
+   "gptossh_enum",
+   "l70_direct",
+   "mg27_direct",
+   "mg27_enum",
+   "q14b_direct",
+   "q14b_enum",
+   "q36_direct",
+   "q36_enum",
+   "jun_list",
+   "jun_p0",
+   "ncand",
+   "nref",
+   "q4b_direct",
+   "q4b_enum",
+   "two_trace",
+   "jun_combo_1701_1701",
+   "jun_combo_1701_1702",
+   "jun_combo_1701_1703",
+   "jun_combo_1702_1701",
+   "jun_combo_1702_1702",
+   "jun_combo_1702_1703",
+   "jun_combo_1703_1701",
+   "jun_combo_1703_1702",
+   "jun_combo_1703_1703",
+   "w025_1701_1701",
+   "w025_1701_1702",
+   "w025_1701_1703",
+   "w025_1702_1701",
+   "w025_1702_1702",
+   "w025_1702_1703",
+   "w025_1703_1701",
+   "w025_1703_1702",
+   "w025_1703_1703",
+   "rej_d5_w075_1701_1701",
+   "rej_d5_w075_1701_1702",
+   "rej_d5_w075_1701_1703",
+   "rej_d5_w075_1702_1701",
+   "rej_d5_w075_1702_1702",
+   "rej_d5_w075_1702_1703",
+   "rej_d5_w075_1703_1701",
+   "rej_d5_w075_1703_1702",
+   "rej_d5_w075_1703_1703",
+   "rej_d1_t0_1701",
+   "rej_d1_t0_1702",
+   "rej_d1_t0_1703",
+   "rej_d1_t1_1701",
+   "rej_d1_t1_1702",
+   "rej_d1_t1_1703",
+   "rej_d2_p6_1701",
+   "rej_d2_p6_1702",
+   "rej_d2_p6_1703",
+   "rej_d2_p8_1701",
+   "rej_d2_p8_1702",
+   "rej_d2_p8_1703",
+   "rej_d3_d1_1701",
+   "rej_d3_d1_1702",
+   "rej_d3_d1_1703",
+   "rej_d3_traceonly_1701",
+   "rej_d3_traceonly_1702",
+   "rej_d3_traceonly_1703"
+  ],
+  "refisco_v0": [
+   "bertscore",
+   "bleu",
+   "chexbert",
+   "crepe",
+   "crimson_score",
+   "g31_enum",
+   "gema_score",
+   "green_count",
+   "jun",
+   "jun_trace",
+   "l70_enum",
+   "ls32_enum",
+   "q122_enum",
+   "q27_enum",
+   "q4b_ev",
+   "radeval_bertscore",
+   "radgraph",
+   "ratescore",
+   "rougel",
+   "srrbert",
+   "temporal",
+   "two_list",
+   "c2e_count",
+   "c2e_score",
+   "crimson_count",
+   "crimson_wcount",
+   "green_score",
+   "green_sig_all",
+   "medval_count",
+   "medval_risk",
+   "radmatch_count",
+   "radmatch_ser",
+   "g26_direct",
+   "g26_enum",
+   "gptossl_direct",
+   "gptossl_enum",
+   "ls32_direct",
+   "nem120_direct",
+   "nem120_enum",
+   "q27_direct",
+   "q8b_direct",
+   "q8b_enum",
+   "g31_direct",
+   "hua27_direct",
+   "hua27_enum",
+   "mg15_direct",
+   "mg15_enum",
+   "q122_direct",
+   "q32_direct",
+   "q32_enum",
+   "r1d32_direct",
+   "r1d32_enum",
+   "gptossh_direct",
+   "gptossh_enum",
+   "l70_direct",
+   "mg27_direct",
+   "mg27_enum",
+   "q14b_direct",
+   "q14b_enum",
+   "q36_direct",
+   "q36_enum",
+   "jun_list",
+   "jun_p0",
+   "ncand",
+   "nref",
+   "q4b_direct",
+   "q4b_enum",
+   "two_trace",
+   "jun_combo_1701_1701",
+   "jun_combo_1701_1702",
+   "jun_combo_1701_1703",
+   "jun_combo_1702_1701",
+   "jun_combo_1702_1702",
+   "jun_combo_1702_1703",
+   "jun_combo_1703_1701",
+   "jun_combo_1703_1702",
+   "jun_combo_1703_1703",
+   "w025_1701_1701",
+   "w025_1701_1702",
+   "w025_1701_1703",
+   "w025_1702_1701",
+   "w025_1702_1702",
+   "w025_1702_1703",
+   "w025_1703_1701",
+   "w025_1703_1702",
+   "w025_1703_1703",
+   "rej_d5_w075_1701_1701",
+   "rej_d5_w075_1701_1702",
+   "rej_d5_w075_1701_1703",
+   "rej_d5_w075_1702_1701",
+   "rej_d5_w075_1702_1702",
+   "rej_d5_w075_1702_1703",
+   "rej_d5_w075_1703_1701",
+   "rej_d5_w075_1703_1702",
+   "rej_d5_w075_1703_1703",
+   "rej_d1_t0_1701",
+   "rej_d1_t0_1702",
+   "rej_d1_t0_1703",
+   "rej_d1_t1_1701",
+   "rej_d1_t1_1702",
+   "rej_d1_t1_1703",
+   "rej_d2_p6_1701",
+   "rej_d2_p6_1702",
+   "rej_d2_p6_1703",
+   "rej_d2_p8_1701",
+   "rej_d2_p8_1702",
+   "rej_d2_p8_1703",
+   "rej_d3_d1_1701",
+   "rej_d3_d1_1702",
+   "rej_d3_d1_1703",
+   "rej_d3_traceonly_1701",
+   "rej_d3_traceonly_1702",
+   "rej_d3_traceonly_1703"
+  ]
+ },
+ "secondary_views": [
+  "rateeval_t1",
+  "rateeval_t2",
+  "radpref",
+  "radjudge",
+  "refisco_v0"
+ ],
+ "systems": {
+  "bertscore": {
+   "group": "C_text",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:bertscore",
+   "path": "private/B/RADEVAL/dev924.raw.jsonl,private/B/RADEVAL/rateeval_t1.raw.jsonl,private/B/RADEVAL/rateeval_t2.raw.jsonl,private/B/RADEVAL/radpref.raw.jsonl,private/B/RADEVAL/radjudge.raw.jsonl,private/B/RADEVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "bleu": {
+   "group": "C_text",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:bleu",
+   "path": "private/B/RADEVAL/dev924.raw.jsonl,private/B/RADEVAL/rateeval_t1.raw.jsonl,private/B/RADEVAL/rateeval_t2.raw.jsonl,private/B/RADEVAL/radpref.raw.jsonl,private/B/RADEVAL/radjudge.raw.jsonl,private/B/RADEVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "c2e_count": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "count",
+   "path": "private/B/C2E/dev924.raw.jsonl,private/B/C2E/rateeval_t1.raw.jsonl,private/B/C2E/rateeval_t2.raw.jsonl,private/B/C2E/radpref.raw.jsonl,private/B/C2E/radjudge.raw.jsonl,private/B/C2E/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "c2e_score": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:score",
+   "path": "private/B/C2E/dev924.raw.jsonl,private/B/C2E/rateeval_t1.raw.jsonl,private/B/C2E/rateeval_t2.raw.jsonl,private/B/C2E/radpref.raw.jsonl,private/B/C2E/radjudge.raw.jsonl,private/B/C2E/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "chexbert": {
+   "group": "C_text",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:f1chexbert_sample_acc_5",
+   "path": "private/B_official/readout/CHEXBERT.dev924.jsonl,private/B_official/readout/CHEXBERT.rateeval_t1.jsonl,private/B_official/readout/CHEXBERT.rateeval_t2.jsonl,private/B_official/readout/CHEXBERT.radpref.jsonl,private/B_official/readout/CHEXBERT.radjudge.jsonl,private/B_official/readout/CHEXBERT.refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "crepe": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "count",
+   "path": "private/B/CREPE/dev924.raw.jsonl,private/B/CREPE/rateeval_t1.raw.jsonl,private/B/CREPE/rateeval_t2.raw.jsonl,private/B/CREPE/radpref.raw.jsonl,private/B/CREPE/radjudge.raw.jsonl,private/B/CREPE/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "crimson_count": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "count",
+   "path": "private/B_official/readout/CRIM.dev924.jsonl,private/B_official/readout/CRIM.rateeval_t1.jsonl,private/B_official/readout/CRIM.rateeval_t2.jsonl,private/B_official/readout/CRIM.radpref.jsonl,private/B_official/readout/CRIM.radjudge.jsonl,private/B_official/readout/CRIM.refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "crimson_score": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:crimson_score",
+   "path": "private/B2b/CRIMSON/dev924.v2.raw.jsonl,private/B2b/CRIMSON/rateeval_t1.v2.raw.jsonl,private/B2b/CRIMSON/rateeval_t2.v2.raw.jsonl,private/B2b/CRIMSON/radpref.v2.raw.jsonl,private/B2b/CRIMSON/radjudge.v2.raw.jsonl,private/B2b/CRIMSON/refisco_v0.v2.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "crimson_wcount": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "weighted",
+   "path": "private/B_official/readout/CRIM.dev924.jsonl,private/B_official/readout/CRIM.rateeval_t1.jsonl,private/B_official/readout/CRIM.rateeval_t2.jsonl,private/B_official/readout/CRIM.radpref.jsonl,private/B_official/readout/CRIM.radjudge.jsonl,private/B_official/readout/CRIM.refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "g26_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/G26/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "g26_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/G26/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "g26_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/G26/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "g31_direct": {
+   "group": "C_LLM",
+   "judge_model": "g31",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/G31/dev924.direct.h100.raw.jsonl,private/B/G31/dev924.direct.l40a.raw.jsonl,private/B/G31/dev924.direct.h100b.raw.jsonl,private/B/G31/rateeval_t1.direct.raw.jsonl,private/B/G31/rateeval_t2.direct.raw.jsonl,private/B/G31/radpref.direct.raw.jsonl,private/B/G31/radjudge.direct.raw.jsonl,private/B/G31/refisco_v0.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "g31_enum": {
+   "group": "C_LLM",
+   "judge_model": "g31",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/G31/dev924.enum.h100.raw.jsonl,private/B/G31/dev924.enum.l40a.raw.jsonl,private/B/G31/dev924.enum.h100b.raw.jsonl,private/B/G31/rateeval_t1.enum.raw.jsonl,private/B/G31/rateeval_t2.enum.raw.jsonl,private/B/G31/radpref.enum.raw.jsonl,private/B/G31/radjudge.enum.raw.jsonl,private/B/G31/refisco_v0.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "g31_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/G31/dev924.enum.h100.raw.jsonl,private/B/G31/dev924.enum.l40a.raw.jsonl,private/B/G31/dev924.enum.h100b.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "gema_score": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:score",
+   "path": "private/B_official/readout/GEMA.dev924.jsonl,private/B_official/readout/GEMA.rateeval_t1.jsonl,private/B_official/readout/GEMA.rateeval_t2.jsonl,private/B_official/readout/GEMA.radpref.jsonl,private/B_official/readout/GEMA.radjudge.jsonl,private/B_official/readout/GEMA.refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "gold_pipeline": {
+   "align_features": "devpos,meas,multi,family2",
+   "group": "teacher",
+   "kind": "oracle",
+   "no_error": 0.0,
+   "option": "P1",
+   "path": "private/JUN2/atoms/oracle_dev36_v1.jsonl,private/JUN2/atoms/oracle_devviews_v1.jsonl,private/JUN2/atoms/oracle_held_v1.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "gptossh_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "option": "harmony",
+   "path": "private/B/GPTOSSH/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "gptossh_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "option": "harmony",
+   "path": "private/B/GPTOSSH/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "gptossh_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "option": "harmony",
+   "path": "private/B/GPTOSSH/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "gptossl_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "option": "harmony",
+   "path": "private/B/GPTOSSL/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "gptossl_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "option": "harmony",
+   "path": "private/B/GPTOSSL/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "gptossl_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "option": "harmony",
+   "path": "private/B/GPTOSSL/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "green_count": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "count",
+   "path": "private/B_official/readout/GREEN.dev924.jsonl,private/B_official/readout/GREEN.rateeval_t1.jsonl,private/B_official/readout/GREEN.rateeval_t2.jsonl,private/B_official/readout/GREEN.radpref.jsonl,private/B_official/readout/GREEN.radjudge.jsonl,private/B_official/readout/GREEN.refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "green_count_sig": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "count_sig",
+   "path": "private/B_official/readout/GREEN.dev924.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "green_score": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:score",
+   "path": "private/B_official/readout/GREEN.dev924.jsonl,private/B_official/readout/GREEN.rateeval_t1.jsonl,private/B_official/readout/GREEN.rateeval_t2.jsonl,private/B_official/readout/GREEN.radpref.jsonl,private/B_official/readout/GREEN.radjudge.jsonl,private/B_official/readout/GREEN.refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "green_sig_all": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "count_sig",
+   "path": "private/B_official/readout/GREEN.dev924.jsonl,private/B_official/readout/GREEN.rateeval_t1.jsonl,private/B_official/readout/GREEN.rateeval_t2.jsonl,private/B_official/readout/GREEN.radpref.jsonl,private/B_official/readout/GREEN.radjudge.jsonl,private/B_official/readout/GREEN.refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "hua27_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "option": "think_open",
+   "path": "private/B/HUA27/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "hua27_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "option": "think_open",
+   "path": "private/B/HUA27/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "hua27_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "option": "think_open",
+   "path": "private/B/HUA27/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "jun": {
+   "group": "jun",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_combo_1701_1701": {
+   "group": "seed_combination",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_combo_1701_1702": {
+   "group": "seed_combination",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_combo_1701_1703": {
+   "group": "seed_combination",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_combo_1702_1701": {
+   "group": "seed_combination",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_combo_1702_1702": {
+   "group": "seed_combination",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_combo_1702_1703": {
+   "group": "seed_combination",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_combo_1703_1701": {
+   "group": "seed_combination",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_combo_1703_1702": {
+   "group": "seed_combination",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_combo_1703_1703": {
+   "group": "seed_combination",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_list": {
+   "group": "ablation",
+   "kind": "enum_n",
+   "path": "private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_list_sig": {
+   "group": "ablation",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "jun_p0": {
+   "group": "ablation",
+   "kind": "jl2enuma1",
+   "option": "P0:0.5",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "jun_sig": {
+   "group": "jun",
+   "kind": "jl2enumsiga1",
+   "option": "P1sig:0.5",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl",
+   "readout": "sig"
+  },
+  "jun_trace": {
+   "group": "ablation",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl"
+  },
+  "l70_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/L70/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "l70_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/L70/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "l70_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/L70/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "ls32_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/LS32/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "ls32_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/LS32/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "ls32_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/LS32/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "medval_count": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "count",
+   "path": "private/B/MEDVAL/dev924.raw.jsonl,private/B/MEDVAL/rateeval_t1.raw.jsonl,private/B/MEDVAL/rateeval_t2.raw.jsonl,private/B/MEDVAL/radpref.raw.jsonl,private/B/MEDVAL/radjudge.raw.jsonl,private/B/MEDVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "medval_risk": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 1.0,
+   "option": "score",
+   "path": "private/B/MEDVAL/dev924.raw.jsonl,private/B/MEDVAL/rateeval_t1.raw.jsonl,private/B/MEDVAL/rateeval_t2.raw.jsonl,private/B/MEDVAL/radpref.raw.jsonl,private/B/MEDVAL/radjudge.raw.jsonl,private/B/MEDVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "mg15_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/MG4/dev924.direct.raw.jsonl,private/B/MG4/rateeval_t1.direct.raw.jsonl,private/B/MG4/rateeval_t2.direct.raw.jsonl,private/B/MG4/radpref.direct.raw.jsonl,private/B/MG4/radjudge.direct.raw.jsonl,private/B/MG4/refisco_v0.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "mg15_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/MG4/dev924.enum4096.raw.jsonl,private/B/MG4/rateeval_t1.enum4096.raw.jsonl,private/B/MG4/rateeval_t2.enum4096.raw.jsonl,private/B/MG4/radpref.enum4096.raw.jsonl,private/B/MG4/radjudge.enum4096.raw.jsonl,private/B/MG4/refisco_v0.enum4096.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "mg15_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/MG4/dev924.enum4096.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "mg27_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/MG27/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "mg27_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/MG27/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "mg27_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/MG27/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "ncand": {
+   "group": "trivial",
+   "kind": "ncand",
+   "no_error": 0.0,
+   "path": "-",
+   "readout": "native",
+   "scale": "count"
+  },
+  "nem120_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "option": "think_open",
+   "path": "private/B/NEM120/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "nem120_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "option": "think_open",
+   "path": "private/B/NEM120/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "nem120_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "option": "think_open",
+   "path": "private/B/NEM120/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "nref": {
+   "group": "trivial",
+   "kind": "nref",
+   "no_error": 0.0,
+   "path": "-",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q122_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/Q122/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q122_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/Q122/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q122_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/Q122/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "q14b_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/Q14B/dev924.direct.raw.jsonl,private/B/Q14B/rateeval_t1.direct.raw.jsonl,private/B/Q14B/rateeval_t2.direct.raw.jsonl,private/B/Q14B/radpref.direct.raw.jsonl,private/B/Q14B/radjudge.direct.raw.jsonl,private/B/Q14B/refisco_v0.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q14b_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/Q14B/dev924.enum.raw.jsonl,private/B/Q14B/rateeval_t1.enum.raw.jsonl,private/B/Q14B/rateeval_t2.enum.raw.jsonl,private/B/Q14B/radpref.enum.raw.jsonl,private/B/Q14B/radjudge.enum.raw.jsonl,private/B/Q14B/refisco_v0.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q14b_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/Q14B/dev924.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "q27_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/Q27/dev924.direct.raw.jsonl,private/B/Q27/rateeval_t1.direct.raw.jsonl,private/B/Q27/rateeval_t2.direct.raw.jsonl,private/B/Q27/radpref.direct.raw.jsonl,private/B/Q27/radjudge.direct.raw.jsonl,private/B/Q27/refisco_v0.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q27_enum": {
+   "group": "teacher",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/Q27/dev924.enum.raw.jsonl,private/B/Q27/rateeval_t1.enum.raw.jsonl,private/B/Q27/rateeval_t2.enum.raw.jsonl,private/B/Q27/radpref.enum.raw.jsonl,private/B/Q27/radjudge.enum.raw.jsonl,private/B/Q27/refisco_v0.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q27_enum_mean3": {
+   "group": "teacher",
+   "kind": "enummeanb3",
+   "no_error": 0.0,
+   "path": "private/B/Q27/dev924.enum.raw.jsonl+private/TAU/raw/rerun2.enum_greedy.raw.jsonl+private/TAU/raw/rerun3.enum_greedy.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q27_enum_sig": {
+   "group": "teacher",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/Q27/dev924.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "q32_direct": {
+   "group": "C_LLM",
+   "judge_model": "q32",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/Q32/dev924.direct.raw.jsonl,private/B/Q32/rateeval_t1.direct.raw.jsonl,private/B/Q32/rateeval_t2.direct.raw.jsonl,private/B/Q32/radpref.direct.raw.jsonl,private/B/Q32/radjudge.direct.raw.jsonl,private/B/Q32/refisco_v0.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q32_enum": {
+   "group": "C_LLM",
+   "judge_model": "q32",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/Q32/dev924.enum.raw.jsonl,private/B/Q32/rateeval_t1.enum.raw.jsonl,private/B/Q32/rateeval_t2.enum.raw.jsonl,private/B/Q32/radpref.enum.raw.jsonl,private/B/Q32/radjudge.enum.raw.jsonl,private/B/Q32/refisco_v0.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q32_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/Q32/dev924.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "q36_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/Q36/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q36_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/Q36/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q36_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/Q36/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "q4b_direct": {
+   "group": "backbone",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/JUN2/raw/q4b.direct.rtest924.jsonl,private/JUN2/raw/q4b.direct.rtest_rateeval_t1.jsonl,private/JUN2/raw/q4b.direct.rtest_rateeval_t2.jsonl,private/JUN2/raw/q4b.direct.rtest_radpref.jsonl,private/JUN2/raw/q4b.direct.rtest_radjudge.jsonl,private/JUN2/raw/q4b.direct.rtest_refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q4b_enum": {
+   "group": "backbone",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/JUN2/raw/q4b.enum.rtest924.jsonl,private/JUN2/raw/q4b.enum.rtest_rateeval_t1.jsonl,private/JUN2/raw/q4b.enum.rtest_rateeval_t2.jsonl,private/JUN2/raw/q4b.enum.rtest_radpref.jsonl,private/JUN2/raw/q4b.enum.rtest_radjudge.jsonl,private/JUN2/raw/q4b.enum.rtest_refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q4b_enum_sig": {
+   "group": "backbone",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/JUN2/raw/q4b.enum.rtest924.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "q4b_ev": {
+   "group": "backbone",
+   "kind": "direct_ev",
+   "no_error": 0.0,
+   "path": "private/JUN2/raw/q4b.direct.rtest924.jsonl,private/JUN2/raw/q4b.direct.rtest_rateeval_t1.jsonl,private/JUN2/raw/q4b.direct.rtest_rateeval_t2.jsonl,private/JUN2/raw/q4b.direct.rtest_radpref.jsonl,private/JUN2/raw/q4b.direct.rtest_radjudge.jsonl,private/JUN2/raw/q4b.direct.rtest_refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q8b_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "path": "private/B/Q8B/dev924.direct.raw.jsonl,private/B/Q8B/rateeval_t1.direct.raw.jsonl,private/B/Q8B/rateeval_t2.direct.raw.jsonl,private/B/Q8B/radpref.direct.raw.jsonl,private/B/Q8B/radjudge.direct.raw.jsonl,private/B/Q8B/refisco_v0.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q8b_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "path": "private/B/Q8B/dev924.enum.raw.jsonl,private/B/Q8B/rateeval_t1.enum.raw.jsonl,private/B/Q8B/rateeval_t2.enum.raw.jsonl,private/B/Q8B/radpref.enum.raw.jsonl,private/B/Q8B/radjudge.enum.raw.jsonl,private/B/Q8B/refisco_v0.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "q8b_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "path": "private/B/Q8B/dev924.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "r1d32_direct": {
+   "group": "C_LLM",
+   "kind": "direct_int",
+   "no_error": 0.0,
+   "option": "think_open",
+   "path": "private/B/R1D32/all6.direct.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "r1d32_enum": {
+   "group": "C_LLM",
+   "kind": "enum_n",
+   "no_error": 0.0,
+   "option": "think_open",
+   "path": "private/B/R1D32/all6.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "r1d32_enum_sig": {
+   "group": "C_LLM",
+   "kind": "enum_sig",
+   "no_error": 0.0,
+   "option": "think_open",
+   "path": "private/B/R1D32/all6.enum.raw.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "radeval_bertscore": {
+   "group": "C_text",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:radeval_bertscore",
+   "path": "private/B/RADEVAL/dev924.raw.jsonl,private/B/RADEVAL/rateeval_t1.raw.jsonl,private/B/RADEVAL/rateeval_t2.raw.jsonl,private/B/RADEVAL/radpref.raw.jsonl,private/B/RADEVAL/radjudge.raw.jsonl,private/B/RADEVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "radgraph": {
+   "group": "C_text",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:radgraph_partial",
+   "path": "private/B/RADEVAL/dev924.raw.jsonl,private/B/RADEVAL/rateeval_t1.raw.jsonl,private/B/RADEVAL/rateeval_t2.raw.jsonl,private/B/RADEVAL/radpref.raw.jsonl,private/B/RADEVAL/radjudge.raw.jsonl,private/B/RADEVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "radmatch_count": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "count",
+   "path": "private/B_official/readout/RADM.dev924.jsonl,private/B_official/readout/RADM.rateeval_t1.jsonl,private/B_official/readout/RADM.rateeval_t2.jsonl,private/B_official/readout/RADM.radpref.jsonl,private/B_official/readout/RADM.radjudge.jsonl,private/B_official/readout/RADM.refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "radmatch_ser": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "sER",
+   "path": "private/B_official/readout/RADM.dev924.jsonl,private/B_official/readout/RADM.rateeval_t1.jsonl,private/B_official/readout/RADM.rateeval_t2.jsonl,private/B_official/readout/RADM.radpref.jsonl,private/B_official/readout/RADM.radjudge.jsonl,private/B_official/readout/RADM.refisco_v0.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "radmatch_sig": {
+   "group": "C_trained",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "sER",
+   "path": "private/B_official/readout/RADM.dev924.jsonl",
+   "readout": "sig",
+   "scale": "count"
+  },
+  "ratescore": {
+   "group": "C_text",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:ratescore",
+   "path": "private/B/RADEVAL/dev924.raw.jsonl,private/B/RADEVAL/rateeval_t1.raw.jsonl,private/B/RADEVAL/rateeval_t2.raw.jsonl,private/B/RADEVAL/radpref.raw.jsonl,private/B/RADEVAL/radjudge.raw.jsonl,private/B/RADEVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "rej_d1_t0_1701": {
+   "group": "rejected_d1",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt0_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt0_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt0_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt0_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt0_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt0_s1701.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d1_t0_1702": {
+   "group": "rejected_d1",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt0_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt0_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt0_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt0_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt0_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt0_s1702.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d1_t0_1703": {
+   "group": "rejected_d1",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt0_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt0_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt0_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt0_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt0_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt0_s1703.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d1_t1_1701": {
+   "group": "rejected_d1",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt1_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt1_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt1_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt1_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt1_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt1_s1701.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d1_t1_1702": {
+   "group": "rejected_d1",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt1_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt1_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt1_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt1_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt1_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt1_s1702.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d1_t1_1703": {
+   "group": "rejected_d1",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt1_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt1_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt1_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt1_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt1_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt1_s1703.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d2_p6_1701": {
+   "group": "rejected_d2",
+   "kind": "jl2",
+   "option": "P6",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d2_p6_1702": {
+   "group": "rejected_d2",
+   "kind": "jl2",
+   "option": "P6",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d2_p6_1703": {
+   "group": "rejected_d2",
+   "kind": "jl2",
+   "option": "P6",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d2_p8_1701": {
+   "group": "rejected_d2",
+   "kind": "jl2",
+   "option": "P8",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d2_p8_1702": {
+   "group": "rejected_d2",
+   "kind": "jl2",
+   "option": "P8",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d2_p8_1703": {
+   "group": "rejected_d2",
+   "kind": "jl2",
+   "option": "P8",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d3_d1_1701": {
+   "group": "rejected_d3",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rdb_s1701.rtest924.n1.jsonl,private/JUN2/raw/rdb_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rdb_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rdb_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rdb_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rdb_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rdb_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rdb_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rdb_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rdb_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rdb_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rdb_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d3_d1_1702": {
+   "group": "rejected_d3",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rdb_s1702.rtest924.n1.jsonl,private/JUN2/raw/rdb_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rdb_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rdb_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rdb_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rdb_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rdb_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rdb_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rdb_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rdb_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rdb_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rdb_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d3_d1_1703": {
+   "group": "rejected_d3",
+   "kind": "jl2enuma1",
+   "option": "P1:0.5",
+   "path": "private/JUN2/raw/rdb_s1703.rtest924.n1.jsonl,private/JUN2/raw/rdb_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rdb_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rdb_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rdb_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rdb_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rdb_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rdb_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rdb_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rdb_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rdb_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rdb_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d3_traceonly_1701": {
+   "group": "rejected_d3",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d3_traceonly_1702": {
+   "group": "rejected_d3",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d3_traceonly_1703": {
+   "group": "rejected_d3",
+   "kind": "jl2",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl"
+  },
+  "rej_d5_w075_1701_1701": {
+   "group": "rejected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.75",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d5_w075_1701_1702": {
+   "group": "rejected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.75",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d5_w075_1701_1703": {
+   "group": "rejected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.75",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d5_w075_1702_1701": {
+   "group": "rejected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.75",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d5_w075_1702_1702": {
+   "group": "rejected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.75",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d5_w075_1702_1703": {
+   "group": "rejected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.75",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d5_w075_1703_1701": {
+   "group": "rejected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.75",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d5_w075_1703_1702": {
+   "group": "rejected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.75",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rej_d5_w075_1703_1703": {
+   "group": "rejected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.75",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "rougel": {
+   "group": "C_text",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:rougeL",
+   "path": "private/B/RADEVAL/dev924.raw.jsonl,private/B/RADEVAL/rateeval_t1.raw.jsonl,private/B/RADEVAL/rateeval_t2.raw.jsonl,private/B/RADEVAL/radpref.raw.jsonl,private/B/RADEVAL/radjudge.raw.jsonl,private/B/RADEVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "srrbert": {
+   "group": "C_text",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:srrbert_weighted_f1",
+   "path": "private/B/RADEVAL/dev924.raw.jsonl,private/B/RADEVAL/rateeval_t1.raw.jsonl,private/B/RADEVAL/rateeval_t2.raw.jsonl,private/B/RADEVAL/radpref.raw.jsonl,private/B/RADEVAL/radjudge.raw.jsonl,private/B/RADEVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "teacher_ens": {
+   "align_features": "devpos,meas,multi,family2",
+   "group": "teacher",
+   "kind": "oracleenum",
+   "no_error": 0.0,
+   "option": "P1",
+   "path": "private/JUN2/atoms/oracle_dev36_v1.jsonl,private/JUN2/atoms/oracle_devviews_v1.jsonl,private/JUN2/atoms/oracle_held_v1.jsonl+private/B/Q27/dev924.enum.raw.jsonl",
+   "readout": "native",
+   "scale": "count"
+  },
+  "temporal": {
+   "group": "C_text",
+   "kind": "runner",
+   "no_error": 0.0,
+   "option": "inv:temporal_f1",
+   "path": "private/B/RADEVAL/dev924.raw.jsonl,private/B/RADEVAL/rateeval_t1.raw.jsonl,private/B/RADEVAL/rateeval_t2.raw.jsonl,private/B/RADEVAL/radpref.raw.jsonl,private/B/RADEVAL/radjudge.raw.jsonl,private/B/RADEVAL/refisco_v0.raw.jsonl",
+   "readout": "native",
+   "scale": "score"
+  },
+  "two_list": {
+   "group": "ablation",
+   "kind": "enummeanb3",
+   "option": null,
+   "path": "private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "two_trace": {
+   "group": "ablation",
+   "kind": "jl2multib3",
+   "option": "P1",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl"
+  },
+  "w025_1701_1701": {
+   "group": "selected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.25",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "w025_1701_1702": {
+   "group": "selected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.25",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "w025_1701_1703": {
+   "group": "selected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.25",
+   "path": "private/JUN2/raw/rt2_s1701.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1701.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "w025_1702_1701": {
+   "group": "selected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.25",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "w025_1702_1702": {
+   "group": "selected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.25",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "w025_1702_1703": {
+   "group": "selected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.25",
+   "path": "private/JUN2/raw/rt2_s1702.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1702.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  },
+  "w025_1703_1701": {
+   "group": "selected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.25",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1701.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1701.renum_test_refisco_v0.n1.jsonl"
+  },
+  "w025_1703_1702": {
+   "group": "selected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.25",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1702.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1702.renum_test_refisco_v0.n1.jsonl"
+  },
+  "w025_1703_1703": {
+   "group": "selected_d5",
+   "kind": "jl2enuma1",
+   "option": "P1:0.25",
+   "path": "private/JUN2/raw/rt2_s1703.rtest924.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t1.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_rateeval_t2.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radpref.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_radjudge.n1.jsonl,private/JUN2/raw/rt2_s1703.rtest_refisco_v0.n1.jsonl+private/JUN2/raw/rl1_s1703.renum_test924.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t1.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_rateeval_t2.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radpref.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_radjudge.n1.jsonl,private/JUN2/raw/rl1_s1703.renum_test_refisco_v0.n1.jsonl"
+  }
+ },
+ "tag": "W05",
+ "targets": {
+  "expert624": {
+   "primary": "y_sig",
+   "secondary": [
+    "y_total"
+   ]
+  },
+  "radevalx100": {
+   "primary": "y_total",
+   "secondary": [
+    "y_sig"
+   ]
+  },
+  "rexval200": {
+   "primary": "y_total",
+   "secondary": [
+    "y_sig"
+   ]
+  }
+ },
+ "views": [
+  "rexval200",
+  "radevalx100",
+  "expert624"
+ ]
+}

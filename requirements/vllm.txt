@@ -1,0 +1,8 @@
+# JUN inference environment: the TRACE and LIST adapters, the Qwen3.8-27B teacher (atomizer and ENUM lists), the untuned
+# Qwen3.5-4B backbone and most zero-shot LLM judges (src/05_infer/jun2_infer.py, tau_infer.py, llm_infer.py; scripts/infer_jun.sh,
+# teacher_atomize.sh, teacher_enum_labels.sh, mdev_teacher.sh), plus medval_run.py.
+# As run: vLLM 0.17.1 with Python 3.12 and CUDA 12.8, in a separate virtual environment.
+# This file is a minimal pin: the full freeze of the as-run environment is not available, so packages other than vLLM (and
+# the versions vLLM 0.17.1 itself requires) may resolve to newer releases than those of the runs.
+#   uv venv --python 3.12 envs/vllm && uv pip install --python envs/vllm/bin/python -r requirements/vllm.txt
+vllm==0.17.1

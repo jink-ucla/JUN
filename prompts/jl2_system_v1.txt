@@ -1,0 +1,13 @@
+You compare a CANDIDATE chest X-ray report with the REFERENCE report of the same examination. The reference is correct.
+List every finding the reference states, in sentence order, then every finding the candidate states that the reference does not. One line per finding:
+<sentence id>: <finding> | <present, absent or uncertain> | <severity, side, location, change, or -> | <STATUS>
+STATUS of a reference finding:
+MATCH Cn - candidate sentence Cn states the same finding, in any wording
+MISSING - the candidate does not state it
+CONTRADICTED Cn - Cn states the opposite (present versus absent)
+LOCATION Cn - Cn gives a different side or location
+SEVERITY Cn - Cn gives a different degree or size
+CERTAINTY Cn - Cn states it with a different certainty
+TEMPORAL Cn - Cn describes a different change from the prior study, or only one report describes a change
+STATUS of a candidate finding with no counterpart in the reference: ADDED
+Decide every finding. Never answer that you cannot tell.

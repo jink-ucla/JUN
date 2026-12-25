@@ -1,0 +1,65 @@
+# This repository holds code and documentation (plus the aggregate data files of supplement/). Data, labels, model weights,
+# outputs and logs stay out of it.
+
+# Work tree (JUN_WORK default) and its zones; checkpoints; local downloads
+work/
+checkpoints/
+private/
+public/
+qual/
+results/
+frozen/
+external/
+envs/
+
+# Data and weights
+*.jsonl
+*.csv
+# No exceptions: an audited aggregate file of supplement/ (S6, S7, S7b, the values file) is added deliberately with 'git add -f'.
+PAPER_VALUES_*.json
+*.tsv
+*.npz
+*.npy
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.ckpt
+*.sqlite
+*.sqlite3
+*.db
+*.parquet
+*.arrow
+*.tar
+*.zip
+*.gz
+*.tgz
+*.xz
+*.7z
+*.xml
+
+# Logs and job files
+*.log
+*.args
+*.out
+*.err
+nohup.out
+
+# Secrets and local settings
+env.sh
+.env
+.env.*
+*.key
+*.pem
+
+# Python and editor clutter
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.DS_Store

@@ -1,0 +1,16 @@
+# Generic HTCondor submit example for one JUN step on one GPU. Fill in the placeholders for your cluster.
+#   condor_submit scripts/condor/example.sub UNIT="python src/06_eval/e_eval.py --help" STEP=example
+# Every output of the step goes to $JUN_WORK (private zone); the job's own stdout / stderr hold only the run_private.py receipt.
+universe       = vanilla
+executable     = scripts/condor/run_unit.sh
+arguments      = $(STEP) $(UNIT)
+initialdir     = /path/to/JUN
+getenv         = False
+request_cpus   = 8
+request_gpus   = 1
+request_memory = 96GB
+request_disk   = 1GB
+output         = /path/to/jun_work/private/logs/condor/$(Cluster).$(Process).out
+error          = /path/to/jun_work/private/logs/condor/$(Cluster).$(Process).err
+log            = /path/to/jun_work/private/logs/condor/$(Cluster).$(Process).log
+queue

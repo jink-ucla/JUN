@@ -1,0 +1,10 @@
+# Minimal CPU set: score existing outputs, run the statistics on stored per-pair scores, and run the synthetic tests.
+# Python 3.11 or 3.12. Pins taken from the radeval environment (requirements/radeval.txt), where the readouts ran.
+#   python -m venv envs/core && envs/core/bin/pip install -r requirements/core.txt
+# Enough for: tests/*.py (except tests/test_radeval_compat.py, which needs radeval), src/01_core, src/00_common,
+# src/06_eval (e_eval.py, x_test.py, k_holm2.py, ...). Model inference, training and the text metrics need
+# the other files of this folder.
+numpy==1.26.4
+scipy==1.17.1
+pandas==2.3.3
+scikit-learn==1.9.1

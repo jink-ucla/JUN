@@ -1,0 +1,19 @@
+Annotate every numbered sentence of this chest X-ray report section. For each sentence, list each clinical finding it states as one item, and return JSON only.
+
+Rules:
+- One item per finding per sentence. A list such as "no effusion or pneumothorax" gives two items. A finding stated on both sides ("bilateral effusions") is one item with lat "bilateral".
+- "f": the finding. Use the canonical name from this list when one fits, otherwise a short lower-case noun phrase:
+  cardiomegaly, pericardial effusion, mediastinal widening, hilar enlargement, aortic calcification, tortuous aorta, pulmonary edema, vascular congestion, pleural effusion, pneumothorax, consolidation, atelectasis, pneumonia, opacity, nodule, mass, emphysema, hyperinflation, interstitial lung disease, fibrosis, scarring, granuloma, bronchiectasis, pleural thickening, fracture, degenerative changes, scoliosis, subcutaneous emphysema, pneumoperitoneum, hiatal hernia, elevated hemidiaphragm, aspiration, lymphadenopathy, endotracheal tube, enteric tube, central venous catheter, picc, pacemaker, chest tube, tracheostomy tube, sternotomy, surgical clips, prosthetic valve, stent, acute cardiopulmonary process, interval change.
+- Normal statements become absent findings: "heart size is normal" gives cardiomegaly absent; "lungs are clear" gives opacity absent; "no acute cardiopulmonary process" gives acute cardiopulmonary process absent; "no change from the prior study" gives interval change absent; "mediastinal contours are normal" gives mediastinal widening absent.
+- "p": present, absent, or uncertain (possible, cannot be excluded, may represent, likely, suggestive of, versus).
+- "lat": left, right, bilateral, or "" if no side is stated.
+- "sev": the stated degree or size word (trace, minimal, mild, small, moderate, large, severe, extensive, ...), or "".
+- "loc": the stated location within the lung or chest in a few lower-case words (for example "lower lobe", "base", "apex", "retrocardiac", "lingula", "upper lobe", "perihilar"); for a device, its tip position (for example "svc", "cavoatrial junction", "stomach"); otherwise "".
+- "chg": change from a prior study when the sentence states one: new, increased, decreased, unchanged, resolved, improved, worsened; otherwise "".
+- A sentence without a clinical finding (technique, communication, recommendation, comparison date only) gets an empty list.
+
+Example. Sentences: "1. Small left pleural effusion, slightly increased. 2. No pneumothorax or focal consolidation." Output:
+{"s": [{"i": 1, "a": [{"f": "pleural effusion", "p": "present", "lat": "left", "sev": "small", "loc": "", "chg": "increased"}]}, {"i": 2, "a": [{"f": "pneumothorax", "p": "absent", "lat": "", "sev": "", "loc": "", "chg": ""}, {"f": "consolidation", "p": "absent", "lat": "", "sev": "", "loc": "", "chg": ""}]}]}
+
+Report section ({n} sentences):
+{numbered}

@@ -1,0 +1,448 @@
+{
+ "version": 1,
+ "about": "Official test sets of the evaluation: how each set is evaluated. One entry per set: membership (label-free, readable before the readout), label sources and the parser r_registry.py applies to them at the readout, target definitions, statistic, design facts (checked at the readout, and label-free by r_registry.py check), the cluster rule, strata, and the MDEV view with the same cluster structure. Relative paths are relative to JUN_WORK: label sources are the user's own copies of the releases, either files under private/ (benchmark manifests written by src/02_data/build_benchmark_manifests.py, rater tables, releases staged by the ingest) or credentialed downloads under private/external/. A set ingested later (r_ingest_benchmark.py, results/JUN2/TEST_REGISTRY.json) is added here by a code change before the readout; r_registry.py refuses a readout when the two registries disagree.",
+ "sets": [
+  {
+   "id": "rexval200",
+   "name": "ReXVal",
+   "release": "PhysioNet rexval-dataset 1.0.0 (Yu et al. 2023); per-category parse of src/02_data/build_benchmark_manifests.py",
+   "membership": {
+    "file": "private/JUN2/manifests/official_membership.jsonl",
+    "set": "rexval200"
+   },
+   "texts": "private/manifests/dev924.jsonl",
+   "test_manifest": "private/JUN2/manifests/rtest924.jsonl",
+   "cluster": "rexval_study",
+   "design": {
+    "n_pairs": 200,
+    "n_clusters": 50,
+    "per_cluster": 4,
+    "n_raters": 6
+   },
+   "labels": {
+    "parser": "tmlr_rexval",
+    "files": {
+     "manifest": "private/benchmarks/private_rexval.jsonl",
+     "per_rater": "private/external/rexval-dataset/1.0.0/6_valid_raters_per_rater_error_categories.csv",
+     "raters": "private/A8/raters.jsonl"
+    },
+    "optional": [
+     "per_rater",
+     "raters"
+    ]
+   },
+   "targets": {
+    "y_total": "six-reader mean of total errors (Yu et al. 2023)",
+    "y_sig": "six-reader mean of clinically significant errors",
+    "y_cat1": "six-reader mean, category 1 (false prediction of finding)",
+    "y_cat2": "six-reader mean, category 2 (omission of finding)",
+    "y_cat3": "six-reader mean, category 3 (incorrect location or position)",
+    "y_cat4": "six-reader mean, category 4 (incorrect severity)",
+    "y_cat5": "six-reader mean, category 5 (comparison not in the reference)",
+    "y_cat6": "six-reader mean, category 6 (omitted comparison of a change)"
+   },
+   "primary": "y_total",
+   "secondary": [
+    "y_sig"
+   ],
+   "categories": [
+    "y_cat1",
+    "y_cat2",
+    "y_cat3",
+    "y_cat4",
+    "y_cat5",
+    "y_cat6"
+   ],
+   "statistic": {
+    "estimand": "pooled Kendall tau-b",
+    "interval": "cluster bootstrap over studies, B 10000, seed 20261003",
+    "official": "Kendall tau-b, 1000 study resamples (Yu et al. 2023)",
+    "descriptive": [
+     "within_tau_b",
+     "tau_c",
+     "spearman",
+     "absolute",
+     "per_category"
+    ]
+   },
+   "strata": {},
+   "mdev_analogue": {
+    "view": "rmdev_imp",
+    "clusters": 50,
+    "per_cluster": 4
+   }
+  },
+  {
+   "id": "radevalx100",
+   "name": "RadEvalX",
+   "release": "PhysioNet RadEvalX (2024-06-18): clinically significant and insignificant error tables; per-category parse of src/02_data/build_benchmark_manifests.py",
+   "membership": {
+    "file": "private/JUN2/manifests/official_membership.jsonl",
+    "set": "radevalx100"
+   },
+   "texts": "private/manifests/dev924.jsonl",
+   "test_manifest": "private/JUN2/manifests/rtest924.jsonl",
+   "cluster": "pair",
+   "design": {
+    "n_pairs": 100,
+    "n_clusters": 100,
+    "per_cluster": 1,
+    "n_categories": 8
+   },
+   "labels": {
+    "parser": "tmlr_radevalx",
+    "files": {
+     "manifest": "private/benchmarks/private_radevalx.jsonl"
+    },
+    "optional": []
+   },
+   "targets": {
+    "y_total": "consensus significant + insignificant errors over the 8 categories, blank = 0 (Calamida et al.)",
+    "y_sig": "consensus clinically significant errors over the 8 categories, blank = 0"
+   },
+   "primary": "y_total",
+   "secondary": [
+    "y_sig"
+   ],
+   "statistic": {
+    "estimand": "pooled Kendall tau-b",
+    "interval": "bootstrap over pairs (one candidate per reference), B 10000, seed 20261003",
+    "official": "Spearman rho (descriptive row)",
+    "descriptive": [
+     "tau_c",
+     "spearman",
+     "absolute"
+    ]
+   },
+   "strata": {},
+   "mdev_analogue": {
+    "view": "rmdev_lc",
+    "clusters": 100,
+    "per_cluster": 1
+   }
+  },
+  {
+   "id": "expert624",
+   "name": "RadEval Expert",
+   "release": "Hugging Face RadEval Expert (MIT, 2025-09-23), reader study annotations v3; per-category parse of src/02_data/build_benchmark_manifests.py",
+   "membership": {
+    "file": "private/JUN2/manifests/official_membership.jsonl",
+    "set": "expert624"
+   },
+   "texts": "private/manifests/dev924.jsonl",
+   "test_manifest": "private/JUN2/manifests/rtest924.jsonl",
+   "cluster": "radeval_expert_study",
+   "design": {
+    "n_pairs": 624,
+    "n_clusters": 208,
+    "per_cluster": 3,
+    "n_categories": 7,
+    "n_annotators": 2,
+    "strata_counts": {
+     "section": {
+      "findings": 148,
+      "impression": 60
+     }
+    }
+   },
+   "labels": {
+    "parser": "tmlr_radeval_expert",
+    "files": {
+     "manifest": "private/benchmarks/private_radeval_expert.jsonl"
+    },
+    "optional": []
+   },
+   "targets": {
+    "y_sig": "clinically significant errors summed over all 7 categories, blank = 0 (RadEval pooled endpoint)",
+    "y_total": "significant + insignificant errors over the 7 categories, blank = 0"
+   },
+   "primary": "y_sig",
+   "secondary": [
+    "y_total"
+   ],
+   "statistic": {
+    "estimand": "pooled Kendall tau-b",
+    "interval": "cluster bootstrap over studies, B 10000, seed 20261003; strata as declared for the readout",
+    "official": "Kendall tau-b; section-stratified study bootstrap",
+    "descriptive": [
+     "within_tau_b",
+     "tau_c",
+     "spearman",
+     "absolute"
+    ]
+   },
+   "strata": {
+    "section": "findings or impression, one per study",
+    "annotator": "a1 or a2 (coded), one per study"
+   },
+   "mdev_analogue": {
+    "view": "rmdev_fnd",
+    "clusters": 208,
+    "per_cluster": 3
+   }
+  },
+  {
+   "id": "rateeval_t1",
+   "name": "RaTE-Eval Task 1 (sentence level), official test split",
+   "role": "secondary",
+   "scope": "out of domain: multi-modality",
+   "release": "Hugging Face Angelakeke/RaTE-Eval at 939f1aa1 (card: CC-BY-4.0, MIMIC-IV text; 8:2 split for fair comparison), Task1_sentence_rate test split; adapter src/09_benchmarks/ingest/rateeval.py; the train split texts are exclusion-only (bench_rateeval_t1_nonmember.jsonl)",
+   "membership": {
+    "file": "private/JUN2/manifests/bench_rateeval_t1.jsonl",
+    "set": "rateeval_t1"
+   },
+   "texts": "private/JUN2/manifests/bench_rateeval_t1.jsonl",
+   "test_manifest": "private/JUN2/manifests/rtest_rateeval_t1.jsonl",
+   "cluster": "field:cluster",
+   "design": {
+    "n_pairs": 441,
+    "n_clusters": 375
+   },
+   "labels": {
+    "parser": "ingest",
+    "adapter": "rateeval",
+    "files": {
+     "release": "private/JUN2/downloads/rateeval_t1"
+    },
+    "optional": [],
+    "may_be_undefined": [
+     "y_ratio",
+     "y_errors"
+    ]
+   },
+   "targets": {
+    "y_ratio": "total errors / potential errors of the sentence pair (RaTE-Eval Task 1 human rating; Zhao et al. 2024, Sec. 3); potential 0 with 0 errors = 0",
+    "y_errors": "total errors of the sentence pair, unnormalized (CREPE's RaTE-Eval dagger, EMNLP 2025 A.3.4)"
+   },
+   "primary": "y_ratio",
+   "secondary": [
+    "y_errors"
+   ],
+   "statistic": {
+    "kind": "tau_b",
+    "estimand": "pooled Kendall tau-b, every pair of the official test split",
+    "orientation": {
+     "y_ratio": "errors",
+     "y_errors": "errors"
+    },
+    "interval": "cluster bootstrap over reference sentences, B 10000, seed 20261003, percentile 95% CI",
+    "official": "Kendall tau against errors / potential errors and against raw error counts (CREPE Table 1 and 5: RaTE-Eval, RaTE-Eval dagger)",
+    "descriptive": [
+     "spearman",
+     "pearson"
+    ],
+    "label": "out of domain: multi-modality"
+   },
+   "strata": {}
+  },
+  {
+   "id": "rateeval_t2",
+   "name": "RaTE-Eval Task 2 (paragraph level), official test split",
+   "role": "secondary",
+   "scope": "out of domain: multi-modality",
+   "release": "Hugging Face Angelakeke/RaTE-Eval at 939f1aa1, Task2_paragraph_rate test split; adapter src/09_benchmarks/ingest/rateeval.py; the train split texts are exclusion-only (bench_rateeval_t2_nonmember.jsonl)",
+   "membership": {
+    "file": "private/JUN2/manifests/bench_rateeval_t2.jsonl",
+    "set": "rateeval_t2"
+   },
+   "texts": "private/JUN2/manifests/bench_rateeval_t2.jsonl",
+   "test_manifest": "private/JUN2/manifests/rtest_rateeval_t2.jsonl",
+   "cluster": "field:cluster",
+   "design": {
+    "n_pairs": 370,
+    "n_clusters": 265
+   },
+   "labels": {
+    "parser": "ingest",
+    "adapter": "rateeval",
+    "files": {
+     "release": "private/JUN2/downloads/rateeval_t2"
+    },
+    "optional": [],
+    "may_be_undefined": [
+     "y_score"
+    ]
+   },
+   "targets": {
+    "y_score": "0-5 RadPEER-style score of the candidate paragraph (RaTE-Eval Task 2, column 'Score'; higher is better)"
+   },
+   "primary": "y_score",
+   "secondary": [],
+   "statistic": {
+    "kind": "tau_b",
+    "estimand": "pooled Kendall tau-b, every pair of the official test split",
+    "orientation": {
+     "y_score": "quality"
+    },
+    "interval": "cluster bootstrap over reference paragraphs, B 10000, seed 20261003, percentile 95% CI",
+    "official": "Kendall tau against the 0-5 score (RaTEScore Table 5; POLAR Table 7 RaTE2); the system score is -X",
+    "descriptive": [
+     "spearman",
+     "pearson"
+    ],
+    "label": "out of domain: multi-modality"
+   },
+   "strata": {}
+  },
+  {
+   "id": "radpref",
+   "name": "RadPref (CRIMSON radiologist preference benchmark)",
+   "role": "secondary",
+   "release": "GitHub rajpurkarlab/CRIMSON at 07e33315 (MIT; ReXGradient-160K text under its DUA): RadPref/preference_data.json and radiologist_annotations/user_1-3.json; adapter src/09_benchmarks/ingest/radpref.py",
+   "membership": {
+    "file": "private/JUN2/manifests/bench_radpref.jsonl",
+    "set": "radpref"
+   },
+   "texts": "private/JUN2/manifests/bench_radpref.jsonl",
+   "test_manifest": "private/JUN2/manifests/rtest_radpref.jsonl",
+   "cluster": "field:cluster",
+   "design": {
+    "n_pairs": 200,
+    "n_clusters": 100,
+    "per_cluster": 2,
+    "n_raters": 3
+   },
+   "labels": {
+    "parser": "ingest",
+    "adapter": "radpref",
+    "files": {
+     "release": "private/JUN2/downloads/radpref"
+    },
+    "optional": [],
+    "may_be_undefined": [
+     "y_rating"
+    ]
+   },
+   "targets": {
+    "y_rating": "mean 1-5 overall rating of the candidate over the raters who kept the case (needs_review and missing ratings skipped)"
+   },
+   "primary": "y_rating",
+   "secondary": [],
+   "statistic": {
+    "kind": "pair_difference",
+    "pair_field": "rp_case",
+    "slot_field": "rp_slot",
+    "slots": [
+     "C1",
+     "C2"
+    ],
+    "rater_field": "rp_rater_ratings",
+    "difference": "C2 - C1, for the radiologists (y_rating) and for the system score (-X; JUN: -S)",
+    "estimand": "Kendall tau-b and Pearson r between metric and radiologist rating differences across the cases with a rating",
+    "measures": [
+     "kendall_tau_b",
+     "pearson_r"
+    ],
+    "interval": "bootstrap over cases, B 10000, seed 20261003, percentile 95% CI",
+    "official": "CRIMSON Fig. 3 (averaged raters); the correlation code of the CRIMSON first author, MohammedSB/RadGame-MedGemma@68b324ed CRIMSON/eval/correlation_radpref.py",
+    "descriptive": [
+     "spearman",
+     "directional_agreement",
+     "per_rater"
+    ]
+   },
+   "strata": {}
+  },
+  {
+   "id": "radjudge",
+   "name": "RadJudge (CRIMSON curated ranking test suite)",
+   "role": "secondary",
+   "release": "GitHub rajpurkarlab/CRIMSON at 07e33315 (MIT): RadJudge/test_cases.py, parsed without import; adapter src/09_benchmarks/ingest/radjudge.py",
+   "membership": {
+    "file": "private/JUN2/manifests/bench_radjudge.jsonl",
+    "set": "radjudge"
+   },
+   "texts": "private/JUN2/manifests/bench_radjudge.jsonl",
+   "test_manifest": "private/JUN2/manifests/rtest_radjudge.jsonl",
+   "cluster": "field:cluster",
+   "design": {
+    "n_pairs": 66,
+    "n_clusters": 30,
+    "n_categories": 10
+   },
+   "labels": {
+    "parser": "ingest",
+    "adapter": "radjudge",
+    "files": {
+     "release": "private/JUN2/downloads/radjudge"
+    },
+    "optional": [],
+    "may_be_undefined": []
+   },
+   "targets": {
+    "y_pass": "a case passes when the system scores satisfy its expected ranking (computed per system at the readout; no per-pair label)"
+   },
+   "primary": "y_pass",
+   "secondary": [],
+   "statistic": {
+    "kind": "ranking_rules",
+    "tolerance": 0.01,
+    "strict": "A > B: score A > score B",
+    "equal": "A = B: |score A - score B| < 0.01",
+    "higher_is_better": true,
+    "score": "-X (JUN: -S)",
+    "estimand": "cases passed out of all cases, overall and per category",
+    "interval": "Clopper-Pearson exact 95% interval of the pass proportion",
+    "official": "CRIMSON RadJudge/test_suite.py check_ranking and check_single_ranking (passes out of 30, per category)"
+   },
+   "strata": {}
+  },
+  {
+   "id": "refisco_v0",
+   "name": "ReFiSco-v0 (line-level error annotations of 60 MIMIC-CXR studies)",
+   "role": "secondary",
+   "release": "PhysioNet refisco v0, a local copy (private/external/refisco/0.0/refisco-v0.csv, release sha256 45c331a4 checked by the adapter); adapter src/09_benchmarks/ingest/refisco.py; reference = the radiologist-corrected impression (impression_edited, FineRadScore's convention), candidate = impression_original",
+   "membership": {
+    "file": "private/JUN2/manifests/bench_refisco_v0.jsonl",
+    "set": "refisco_v0"
+   },
+   "texts": "private/JUN2/manifests/bench_refisco_v0.jsonl",
+   "test_manifest": "private/JUN2/manifests/rtest_refisco_v0.jsonl",
+   "cluster": "field:cluster",
+   "design": {
+    "n_pairs": 240,
+    "n_clusters": 60,
+    "per_cluster": 4,
+    "n_raters": 4
+   },
+   "labels": {
+    "parser": "ingest",
+    "adapter": "refisco",
+    "files": {
+     "release": "private/JUN2/downloads/refisco_v0"
+    },
+    "optional": [],
+    "may_be_undefined": []
+   },
+   "targets": {
+    "y_errlines": "impression lines of the annotation rated other than 'No error', summed per report (CREPE A.3.2); a blank score cell counts 0"
+   },
+   "primary": "y_errlines",
+   "secondary": [],
+   "statistic": {
+    "kind": "tau_b",
+    "estimand": "pooled Kendall tau-b over the 240 report annotations",
+    "orientation": {
+     "y_errlines": "errors"
+    },
+    "interval": "cluster bootstrap over studies, B 10000, seed 20261003, percentile 95% CI",
+    "official": "Kendall tau against the summed binary line errors (CREPE EMNLP 2025 Table 1 and 5, ReFiSco-v0)",
+    "descriptive": [
+     "spearman"
+    ]
+   },
+   "strata": {}
+  }
+ ],
+ "results_registry": "results/JUN2/TEST_REGISTRY.json",
+ "new_set_conventions": {
+  "ingest": "r_ingest_benchmark.py ingest --set ID --adapter NAME: stages the release under private/JUN2/downloads/ID, writes the label-free manifest, appends exclusion rows and adds the set to results/JUN2/TEST_REGISTRY.json; then the set is declared here by a code change",
+  "membership": "{file: private/JUN2/manifests/bench_<id>.jsonl, set: <id>}",
+  "texts": "private/JUN2/manifests/bench_<id>.jsonl",
+  "test_manifest": "private/JUN2/manifests/rtest_<id>.jsonl (JL2 form; ENUM form renum_test_<id>.jsonl; scripts/infer_jun.sh writes private/JUN2/raw/<tag>.rtest_<id>.n1.jsonl)",
+  "labels": "{parser: table (labels.table names the file inside the release directory), adapter (labels.adapter; r_ingest_benchmark.adapter_parser) or ingest (labels.adapter = a release adapter of src/09_benchmarks/ingest/, loaded as bench_adapter_<name>), files {release: private/JUN2/downloads/<id>}}",
+  "cluster": "field:cluster (the manifest's cluster column)",
+  "pair_uid": "<id>-<native id>",
+  "secondary": "role 'secondary' (outside the tested comparisons; x_test secondary_views -> E_<tag>_bench2.json); statistic.kind tau_b | pair_difference | ranking_rules; labels.may_be_undefined; design.pending_ingest until a code change fills n_pairs / n_clusters from results/JUN2/ingest_<id>.json (r_registry.consistent reports design_pending); ingested by src/09_benchmarks/run_ingest.py"
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "file": "S8_demo_outputs.json",
+ "content": "The fictional example pair of Figure 1 and Tables 2 and 3 of the article with JUN's outputs on it: the two reports, the trace adapter's lines with their weights, the list adapter's items, the pairing of the two (Algorithm 1 of the article), and T, L, S and A (online appendix E.5 and F.2).",
+ "text_is_fictional": "Both reports were written for illustration and were used for no training, selection or evaluation. This file contains no patient text and no identifier of a patient, study or data set record.",
+ "source": {
+  "stored_outputs": "the greedy outputs of JUN's two adapters on the pair demo1 of examples/demo/make_demo.py, stored from the original run (scripts/demo.sh gpu repeats it); scored and reconciled with w = 0.5 by the code that scores every pair (src/01_core/reconcile.py)",
+  "error_wording": "the field \"error\" of the pairing is worded by the authors; the ReXVal category of each trace line follows Table 1 of the article"
+ },
+ "system": {
+  "name": "JUN",
+  "policy": "P1",
+  "w": 0.5
+ },
+ "fields": {
+  "trace.lines": "one line per finding, in the format of the trace prompt (prompts/jl2_system_v1.txt): sentence, finding, polarity, attributes (severity, side, location and change words, or -), status and linked candidate sentence; weight: its weight under policy P1; rexval_category: the ReXVal error category 1-6 (null for a matched finding)",
+  "list.items": "the list adapter's discrepancies with the category letters of the enumeration prompt (prompts/prompt_enum_v1.txt); quoted_sentences: the sentences whose words the item quotes",
+  "pairing": "the reconciled explanation: one entry per error with the trace line and the list item that report it, the reconciliation pass that paired them (1 or 2; null if only the trace reports the error) and the entry's contribution to S",
+  "T, L, S, A": "trace count (sum of the trace weights), list count (number of list items), score S = w T + (1 - w) L (also the sum of the contributions) and adapter agreement A (share of S that both adapters report)"
+ },
+ "reference": [
+  {
+   "id": "R1",
+   "text": "Endotracheal tube tip is 4 cm above the carina."
+  },
+  {
+   "id": "R2",
+   "text": "Right internal jugular catheter tip projects over the mid SVC."
+  },
+  {
+   "id": "R3",
+   "text": "Moderate left pleural effusion, increased since the prior study."
+  },
+  {
+   "id": "R4",
+   "text": "Mild pulmonary edema."
+  },
+  {
+   "id": "R5",
+   "text": "No pneumothorax."
+  }
+ ],
+ "candidate": [
+  {
+   "id": "C1",
+   "text": "Endotracheal tube tip is in the right mainstem bronchus."
+  },
+  {
+   "id": "C2",
+   "text": "Right internal jugular catheter tip in the SVC."
+  },
+  {
+   "id": "C3",
+   "text": "Small right pleural effusion."
+  },
+  {
+   "id": "C4",
+   "text": "No pneumothorax."
+  },
+  {
+   "id": "C5",
+   "text": "Possible left lower lobe pneumonia."
+  }
+ ],
+ "trace": {
+  "raw_output": "R1: endotracheal tube | present | 4 cm above carina | LOCATION C1\nR2: central venous catheter | present | right, mid svc | MATCH C2\nR3: pleural effusion | present | moderate, left, increased | LOCATION C3\nR3: pleural effusion | present | moderate, left, increased | SEVERITY C3\nR3: pleural effusion | present | moderate, left, increased | TEMPORAL C3\nR4: pulmonary edema | present | mild | MISSING\nR5: pneumothorax | absent | - | MATCH C4\nC5: pneumonia | uncertain | left, lower lobe | ADDED",
+  "lines": [
+   {
+    "n": 1,
+    "line": "R1: endotracheal tube | present | 4 cm above carina | LOCATION C1",
+    "sentence": "R1",
+    "finding": "endotracheal tube",
+    "polarity": "present",
+    "attributes": "4 cm above carina",
+    "status": "LOCATION",
+    "linked_candidate_sentence": "C1",
+    "weight": 1.0,
+    "rexval_category": 3
+   },
+   {
+    "n": 2,
+    "line": "R2: central venous catheter | present | right, mid svc | MATCH C2",
+    "sentence": "R2",
+    "finding": "central venous catheter",
+    "polarity": "present",
+    "attributes": "right, mid svc",
+    "status": "MATCH",
+    "linked_candidate_sentence": "C2",
+    "weight": 0.0,
+    "rexval_category": null
+   },
+   {
+    "n": 3,
+    "line": "R3: pleural effusion | present | moderate, left, increased | LOCATION C3",
+    "sentence": "R3",
+    "finding": "pleural effusion",
+    "polarity": "present",
+    "attributes": "moderate, left, increased",
+    "status": "LOCATION",
+    "linked_candidate_sentence": "C3",
+    "weight": 1.0,
+    "rexval_category": 3
+   },
+   {
+    "n": 4,
+    "line": "R3: pleural effusion | present | moderate, left, increased | SEVERITY C3",
+    "sentence": "R3",
+    "finding": "pleural effusion",
+    "polarity": "present",
+    "attributes": "moderate, left, increased",
+    "status": "SEVERITY",
+    "linked_candidate_sentence": "C3",
+    "weight": 1.0,
+    "rexval_category": 4
+   },
+   {
+    "n": 5,
+    "line": "R3: pleural effusion | present | moderate, left, increased | TEMPORAL C3",
+    "sentence": "R3",
+    "finding": "pleural effusion",
+    "polarity": "present",
+    "attributes": "moderate, left, increased",
+    "status": "TEMPORAL",
+    "linked_candidate_sentence": "C3",
+    "weight": 1.0,
+    "rexval_category": 6
+   },
+   {
+    "n": 6,
+    "line": "R4: pulmonary edema | present | mild | MISSING",
+    "sentence": "R4",
+    "finding": "pulmonary edema",
+    "polarity": "present",
+    "attributes": "mild",
+    "status": "MISSING",
+    "linked_candidate_sentence": null,
+    "weight": 1.0,
+    "rexval_category": 2
+   },
+   {
+    "n": 7,
+    "line": "R5: pneumothorax | absent | - | MATCH C4",
+    "sentence": "R5",
+    "finding": "pneumothorax",
+    "polarity": "absent",
+    "attributes": "-",
+    "status": "MATCH",
+    "linked_candidate_sentence": "C4",
+    "weight": 0.0,
+    "rexval_category": null
+   },
+   {
+    "n": 8,
+    "line": "C5: pneumonia | uncertain | left, lower lobe | ADDED",
+    "sentence": "C5",
+    "finding": "pneumonia",
+    "polarity": "uncertain",
+    "attributes": "left, lower lobe",
+    "status": "ADDED",
+    "linked_candidate_sentence": null,
+    "weight": 0.5,
+    "rexval_category": 1
+   }
+  ]
+ },
+ "list": {
+  "raw_output": "{\"discrepancies\": [{\"category\": \"A\", \"candidate_quote\": \"Endotracheal tube tip is in the right mainstem bronchus.\", \"reference_quote\": \"Endotracheal tube tip is 4 cm above the carina.\", \"clinically_significant\": true}, {\"category\": \"B\", \"candidate_quote\": \"\", \"reference_quote\": \"Moderate left pleural effusion, increased since the prior study.\", \"clinically_significant\": true}, {\"category\": \"B\", \"candidate_quote\": \"\", \"reference_quote\": \"Mild pulmonary edema.\", \"clinically_significant\": true}, {\"category\": \"A\", \"candidate_quote\": \"Possible left lower lobe pneumonia.\", \"reference_quote\": \"\", \"clinically_significant\": true}], \"total\": 4}",
+  "items": [
+   {
+    "item": "L1",
+    "category": "A",
+    "candidate_quote": "Endotracheal tube tip is in the right mainstem bronchus.",
+    "reference_quote": "Endotracheal tube tip is 4 cm above the carina.",
+    "clinically_significant": true,
+    "quoted_sentences": [
+     "C1",
+     "R1"
+    ]
+   },
+   {
+    "item": "L2",
+    "category": "B",
+    "candidate_quote": "",
+    "reference_quote": "Moderate left pleural effusion, increased since the prior study.",
+    "clinically_significant": true,
+    "quoted_sentences": [
+     "R3"
+    ]
+   },
+   {
+    "item": "L3",
+    "category": "B",
+    "candidate_quote": "",
+    "reference_quote": "Mild pulmonary edema.",
+    "clinically_significant": true,
+    "quoted_sentences": [
+     "R4"
+    ]
+   },
+   {
+    "item": "L4",
+    "category": "A",
+    "candidate_quote": "Possible left lower lobe pneumonia.",
+    "reference_quote": "",
+    "clinically_significant": true,
+    "quoted_sentences": [
+     "C5"
+    ]
+   }
+  ]
+ },
+ "pairing": [
+  {
+   "error": "Tube tip in a main bronchus, not above the carina (R1, C1)",
+   "reported_by": "both",
+   "trace_line": 1,
+   "list_item": "L1",
+   "reconciliation_pass": 2,
+   "contribution": 1.0
+  },
+  {
+   "error": "Left effusion reported on the right (R3, C3)",
+   "reported_by": "both",
+   "trace_line": 3,
+   "list_item": "L2",
+   "reconciliation_pass": 2,
+   "contribution": 1.0
+  },
+  {
+   "error": "Edema omitted (R4)",
+   "reported_by": "both",
+   "trace_line": 6,
+   "list_item": "L3",
+   "reconciliation_pass": 1,
+   "contribution": 1.0
+  },
+  {
+   "error": "Possible pneumonia added, uncertain (C5)",
+   "reported_by": "both",
+   "trace_line": 8,
+   "list_item": "L4",
+   "reconciliation_pass": 1,
+   "contribution": 0.75
+  },
+  {
+   "error": "Moderate effusion reported as small (R3, C3)",
+   "reported_by": "trace only",
+   "trace_line": 4,
+   "list_item": null,
+   "reconciliation_pass": null,
+   "contribution": 0.5
+  },
+  {
+   "error": "Increase of the effusion omitted (R3)",
+   "reported_by": "trace only",
+   "trace_line": 5,
+   "list_item": null,
+   "reconciliation_pass": null,
+   "contribution": 0.5
+  }
+ ],
+ "w": 0.5,
+ "T": 5.5,
+ "L": 4,
+ "S": 4.75,
+ "A": 0.7894736842105263,
+ "printed": {
+  "T": "5.5",
+  "L": "4",
+  "S": "4.75",
+  "A": "0.79",
+  "w": "0.5",
+  "keys_of_data_file_S7": {
+   "T": "demo.frozen.trace",
+   "L": "demo.frozen.list",
+   "S": "demo.frozen.S",
+   "A": "demo.frozen.agree",
+   "w": "demo.frozen.w"
+  }
+ }
+}

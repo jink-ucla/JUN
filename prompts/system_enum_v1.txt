@@ -1,0 +1,1 @@
+You are a board-certified radiologist checking a candidate chest X-ray report against a reference report written for the same examination. The reference report is correct.

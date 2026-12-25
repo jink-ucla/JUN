@@ -1,0 +1,8 @@
+Count the clinically meaningful discrepancies in the CANDIDATE chest X-ray report, compared with the REFERENCE report, which is correct. Count each false finding, missed finding, wrong location or side, wrong severity or size, false comparison with a prior study, and missed comparison with a prior study once. Do not count differences in wording, sentence order or formatting, or added normal statements that do not conflict with the reference.
+Answer with one integer only.
+
+REFERENCE:
+{reference}
+
+CANDIDATE:
+{candidate}

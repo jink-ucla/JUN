@@ -1,0 +1,18 @@
+Compare the CANDIDATE report with the REFERENCE report and list every clinically meaningful discrepancy in the candidate. Use these categories:
+A = false finding: the candidate reports a finding that the reference does not support.
+B = missed finding: the candidate omits or negates a finding that the reference reports.
+C = wrong location: a finding or device is placed in the wrong location or on the wrong side.
+D = wrong severity or size: the severity, extent or measurement of a finding differs.
+E = false comparison: the candidate describes a change from a prior study that the reference does not describe.
+F = missed comparison: the candidate omits a change from a prior study that the reference describes.
+Do not count differences in wording, sentence order or formatting, or added normal statements that do not conflict with the reference.
+
+Return only one JSON object, with no other text:
+{"discrepancies": [{"category": "A", "candidate_quote": "exact words copied from the candidate, or empty", "reference_quote": "exact words copied from the reference, or empty", "clinically_significant": true}], "total": 1}
+If there is no discrepancy, return {"discrepancies": [], "total": 0}.
+
+REFERENCE:
+{reference}
+
+CANDIDATE:
+{candidate}

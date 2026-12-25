@@ -1,0 +1,54 @@
+[
+ {
+  "name": "rexval",
+  "format": "csv",
+  "path": "${JUN_WORK}/private/external/rexval-dataset/1.0.0/50_samples_gt_and_candidates.csv",
+  "fields": [
+   "gt_report",
+   "radgraph",
+   "bertscore",
+   "s_emb",
+   "bleu"
+  ]
+ },
+ {
+  "name": "refisco",
+  "format": "csv",
+  "path": "${JUN_WORK}/private/external/refisco/0.0/refisco-v0.csv",
+  "fields": [
+   "indication",
+   "impression_original",
+   "impression_edited"
+  ]
+ },
+ {
+  "name": "expert",
+  "format": "csv",
+  "path": "${JUN_WORK}/private/benchmarks/source/reader_study_final_with_annotationsv3.csv",
+  "fields": [
+   "ground_truth",
+   "prediction1",
+   "prediction2",
+   "prediction3"
+  ]
+ },
+ {
+  "name": "rate_eval",
+  "format": "json",
+  "path": "${JUN_WORK}/private/JUN2/downloads/rateeval_t*/Task*/*.json",
+  "fields": []
+ },
+ {
+  "name": "rate_eval_csv",
+  "format": "csv_all",
+  "path": "${JUN_WORK}/private/JUN2/downloads/rateeval_t*/Task*/*.csv",
+  "fields": []
+ },
+ {
+  "name": "mimic_all",
+  "format": "zip",
+  "path": "${JUN_WORK}/private/external/mimic-cxr/2.0.0/mimic-cxr-reports.zip",
+  "fields": [],
+  "generic": true
+ }
+]
